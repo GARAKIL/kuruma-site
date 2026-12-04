@@ -1,0 +1,5 @@
+gemini-code-*.html
+*.png
+*.svg
+!assets/*.png
+!assets/*.svg

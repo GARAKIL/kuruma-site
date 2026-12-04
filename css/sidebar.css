@@ -1,0 +1,183 @@
+/* ===== LEFT SIDEBAR ===== */
+.side {
+  background: #ffffff;
+  border-right: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 0 24px;
+  box-shadow: 4px 0 24px rgba(15, 35, 66, 0.025);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 0 24px 26px;
+}
+
+.brand-logo {
+  width: 144px;
+  height: auto;
+  display: block;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.03);
+}
+
+.brand-sub {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mut);
+  padding-left: 2px;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Fix: full-height flush pill so there is zero top/bottom gap inside .nav-item.on */
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 48px;
+  padding: 0 20px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, padding-left 0.25s ease;
+}
+
+.nav-item:hover {
+  background: #f4f9fe;
+  color: var(--blue-dd);
+}
+
+.nav-icon {
+  width: 58px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  border-radius: 0 24px 24px 0;
+  color: #64748b;
+  flex: none;
+  transition:
+    background 0.32s cubic-bezier(0.34, 1.3, 0.64, 1),
+    color 0.22s ease,
+    width 0.32s cubic-bezier(0.34, 1.3, 0.64, 1),
+    box-shadow 0.32s ease;
+}
+
+.nav-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-item:hover .nav-icon svg {
+  transform: scale(1.1);
+}
+
+.nav-item.on {
+  background: #eaf5ff;
+  color: var(--blue-dd);
+  font-weight: 700;
+}
+
+.nav-item.on .nav-icon {
+  background: var(--blue-d);
+  color: #ffffff;
+  width: 64px;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.24);
+}
+
+.nav-item.on .nav-icon svg {
+  transform: scale(1.08);
+}
+
+/* Clean status footer */
+.side-status {
+  margin-top: auto;
+  padding: 22px 24px 0;
+  border-top: 1px solid #edf3f9;
+}
+
+.status-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.status-head svg {
+  width: 18px;
+  height: 18px;
+  color: var(--blue-d);
+  flex: none;
+}
+
+.status-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mut);
+  margin: 5px 0 14px;
+  line-height: 1.4;
+}
+
+.side-cta {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--blue-d);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+  transition: background 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+}
+
+.side-cta:hover {
+  background: var(--blue-dd);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(2, 132, 199, 0.30);
+}
+
+.side-cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.side-cta svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  transition: transform 0.22s ease;
+}
+
+.side-cta:hover svg {
+  transform: translateX(3px);
+}

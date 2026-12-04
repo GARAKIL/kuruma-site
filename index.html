@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>kuruma. — персональні заняття</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css?v=3">
+  <link rel="stylesheet" href="css/sidebar.css?v=3">
+  <link rel="stylesheet" href="css/hero.css?v=3">
+  <link rel="stylesheet" href="css/sections.css?v=4">
+  <link rel="stylesheet" href="css/animations.css?v=3">
+</head>
+<body>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+<!-- ===== LEFT SIDEBAR ===== -->
+<aside class="side">
+  <div class="brand">
+    <img class="brand-logo" src="assets/logo.svg" alt="kuruma.">
+    <span class="brand-sub" data-i="tag">персональні заняття</span>
+  </div>
+
+  <nav class="nav-list" id="sideNav">
+    <a class="nav-item on" href="#top" data-sec="top">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/>
+        </svg>
+      </span>
+      <span data-i="n0">Головна</span>
+    </a>
+    <a class="nav-item" href="#booking" data-sec="booking">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3"/>
+        </svg>
+      </span>
+      <span data-i="n1">Записатися</span>
+    </a>
+    <a class="nav-item" href="#cal" data-sec="cal">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/>
+        </svg>
+      </span>
+      <span data-i="n2">Календар часу</span>
+    </a>
+    <a class="nav-item" href="#benefits" data-sec="benefits">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
+        </svg>
+      </span>
+      <span data-i="n4">Переваги</span>
+    </a>
+    <a class="nav-item" href="#how" data-sec="how">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7.5v4.5l3 2"/>
+        </svg>
+      </span>
+      <span data-i="n3">Запис у три кроки</span>
+    </a>
+  </nav>
+
+  <div class="side-status">
+    <div class="status-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.8v3.4M16 2.8v3.4M9 14l2 2 4-4"/>
+      </svg>
+      <span data-i="open_t">Запис відкрито</span>
+    </div>
+    <div class="status-sub" data-i="open_s">Онлайн або очно · 60 хв</div>
+    <button class="side-cta" type="button" onclick="document.querySelector('#cal').scrollIntoView({behavior:'smooth'})">
+      <span data-i="pick_h">Обрати годину</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </svg>
+    </button>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<div class="main" id="top">
+
+  <!-- HERO BANNER -->
+  <header class="banner">
+    <!-- Bigger, slower, smoother language toggle -->
+    <div class="lang-wrap">
+      <div class="lang" id="langSwitch" data-lang="uk" role="group" aria-label="Language">
+        <span class="lang-thumb" aria-hidden="true"></span>
+        <button type="button" class="on" data-l="uk">УКР</button>
+        <button type="button" class="lang-btn" data-l="ru">РУС</button>
+      </div>
+    </div>
+
+    <!-- Winter Garland Asset -->
+    <img class="garland" src="assets/winter-garland.png" alt="" aria-hidden="true">
+
+    <!-- Twinkling sky stars -->
+    <div class="sky-stars" aria-hidden="true">
+      <svg class="sky-star" style="left:12%;top:28%;--tw:3.1s;--td:0s" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+      <svg class="sky-star" style="left:38%;top:22%;--tw:3.8s;--td:-1.2s;width:8px;height:8px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+      <svg class="sky-star" style="left:54%;top:62%;--tw:2.9s;--td:-.6s;width:9px;height:9px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+      <svg class="sky-star" style="left:90%;top:34%;--tw:3.5s;--td:-1.8s" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+    </div>
+
+    <!-- Hero Content + Custom PNG Tutor -->
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M3.34 7l17.32 10M20.66 7L3.34 17"/>
+            <path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/>
+          </svg>
+          <span data-i="kicker">Зимовий набір 2026</span>
+        </div>
+        <h1 class="hero-title" data-i="h1">Навчайся легко та створюй <em>круті проєкти</em></h1>
+        <p class="hero-sub" data-i="sub">Обирай зручний день у календарі, знаходь вільну годину та приходь на перший захопливий урок!</p>
+      </div>
+
+      <div class="tutor-stage" aria-hidden="true">
+        <div class="tutor-aura"></div>
+        <span class="f-chip c1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>
+          <span>&lt;/&gt;</span>
+        </span>
+        <span class="f-chip c2">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2.5 14.9 8.5 21.5 9.4 16.7 14 17.8 20.5 12 17.4 6.2 20.5 7.3 14 2.5 9.4 9.1 8.5 12 2.5"/></svg>
+          <span>A+</span>
+        </span>
+        <span class="f-chip c3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span data-i="chip60">60 хв</span>
+        </span>
+        <svg class="f-book" viewBox="0 0 64 46">
+          <path d="M5 10c9-4 19-3 27 3V41c-8-5-18-6-27-2z" fill="#ffffff" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M59 10c-9-4-19-3-27 3V41c8-5 18-6 27-2z" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M11 17c5-1.5 11-1 15 1.5M11 23c5-1.5 11-1 15 1.5M11 29c4-1 9-1 12 1" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+          <path d="M53 17c-5-1.5-11-1-15 1.5M53 23c-5-1.5-11-1-15 1.5M53 29c-4-1-9-1-12 1" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <img class="tutor-img" src="assets/tutor-laptop.png" alt="Tutor with laptop">
+      </div>
+    </div>
+
+    <!-- Smooth snowy hills -->
+    <svg class="banner-hills" viewBox="0 0 1440 122" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 70 C240 20 520 96 820 56 C1080 22 1280 48 1440 72 V122 H0 Z" fill="rgba(255,255,255,0.48)"/>
+      <path d="M0 96 C320 54 620 112 960 82 C1180 62 1340 78 1440 94 V122 H0 Z" fill="#f4f8fc"/>
+    </svg>
+  </header>
+
+  <!-- MAIN CONTENT WRAP -->
+  <main class="wrap">
+    <!-- Custom Cat Sticker Asset -->
+    <img class="cat-perch" src="assets/cat-sticker.png" alt="" aria-hidden="true">
+
+    <!-- MAIN SUMMARY CARD -->
+    <section class="card reveal" id="booking">
+      <div class="card-left">
+        <div>
+          <div class="sec-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3"/>
+            </svg>
+            <h2 data-i="ct">Індивідуальні заняття</h2>
+          </div>
+
+          <div class="next-box">
+            <div>
+              <div class="next-label">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+                <span data-i="nx">Обраний час</span>
+              </div>
+              <div class="meta">
+                <span class="meta-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/></svg>
+                  <span id="wd">—</span>
+                </span>
+                <span class="meta-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 13h4"/></svg>
+                  <span id="dt">—</span>
+                </span>
+                <span class="meta-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span id="tm">—</span>
+                </span>
+              </div>
+            </div>
+            <button class="btn-primary" id="join" type="button" disabled data-i="join">Записатися</button>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button class="btn-soft" type="button" onclick="document.querySelector('#cal').scrollIntoView({behavior:'smooth'})">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/></svg>
+            <span data-i="y1">Календар часу</span>
+          </button>
+          <button class="btn-soft" type="button" onclick="document.querySelector('#how').scrollIntoView({behavior:'smooth'})">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span data-i="y2">Як записатися</span>
+          </button>
+
+          <div class="mode-indicator">
+            <svg class="mode-arrow" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 7h19M16 2.5L21 7l-5 4.5"/>
+            </svg>
+            <svg class="mode-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/>
+            </svg>
+            <span data-i="mode">Онлайн або очно</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <div class="price-top">
+          <div class="price-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 14.5h4"/>
+            </svg>
+            <span data-i="co">Вартість</span>
+          </div>
+          <button class="info-btn" id="infoBtn" type="button" aria-label="Інформація">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.4 9.2a2.8 2.8 0 0 1 5.2 1c0 1.7-2.6 2.3-2.6 3.8"/><circle cx="12" cy="17.2" r=".8" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="price-center">
+          <div class="price-num">250<span>kr</span></div>
+          <div class="price-per" data-i="per">за годину · 60 хв</div>
+        </div>
+
+        <div class="price-foot">
+          <span><strong id="fd">0</strong> <span data-i="s1">вільних днів / 26 тижнів</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR SECTION -->
+    <section class="cal sec reveal" id="cal">
+      <div class="cal-left">
+        <div class="row-head">
+          <div>
+            <h2 data-i="cc">Календар вільного часу</h2>
+            <div class="sub" data-i="cs">Наведіть на день для швидкого перегляду</div>
+          </div>
+          <div class="cal-nav">
+            <button id="prev" type="button" aria-label="Попередні тижні">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <button id="next" type="button" aria-label="Наступні тижні">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-scroll">
+          <div class="grid-inner">
+            <div class="months-row" id="mrow"></div>
+            <div class="grid-body">
+              <div class="day-labels" id="dl"></div>
+              <div class="day-grid" id="grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span class="leg-item"><i class="leg-dot" style="background:var(--free)"></i><span data-i="lf">Вільно</span></span>
+          <span class="leg-item"><i class="leg-dot" style="background:var(--part)"></i><span data-i="lp">Частково</span></span>
+          <span class="leg-item"><i class="leg-dot" style="background:var(--busy)"></i><span data-i="lb">Зайнято</span></span>
+          <span class="leg-item"><i class="leg-dot" style="background:var(--off)"></i><span data-i="lo">Вихідний</span></span>
+          <span class="legend-range" id="range"></span>
+        </div>
+
+        <div class="cal-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 12v4"/>
+          </svg>
+          <span data-i="note">Усі години вказано за Europe/Oslo. Запис доступний щонайменше за 4 години до заняття.</span>
+        </div>
+      </div>
+
+      <aside class="cal-panel">
+        <div class="row-head">
+          <h3 data-i="pt">Вибір часу</h3>
+          <span class="status-pill" id="bd"></span>
+        </div>
+        <div class="panel-date" id="dt2"></div>
+        <div class="sub" id="wd2"></div>
+
+        <div class="slots-head">
+          <span class="micro-lab" data-i="sl">Початок заняття</span>
+          <span class="sub" id="cnt" style="margin:0;font-weight:700;color:var(--ink)"></span>
+        </div>
+        <div class="slots" id="slots"></div>
+
+        <div class="summary-list">
+          <div class="summary-row"><span data-i="du">Тривалість</span><strong data-i="dv">60 хвилин</strong></div>
+          <div class="summary-row"><span data-i="co">Вартість</span><strong>250 kr</strong></div>
+          <button class="book-btn" id="go" type="button" disabled></button>
+          <div class="panel-hint" data-i="hint">Для запису потрібні ім’я та номер телефону</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ADVANTAGES -->
+    <section class="sec reveal" id="benefits">
+      <div class="section-eyebrow">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+        <span data-i="ben_k">Переваги навчання</span>
+      </div>
+      <h3 class="section-title" data-i="ben_t">Чому діти та учні обожнюють kuruma.</h3>
+      <div class="grid-3">
+        <article class="feat-card">
+          <svg class="feat-ico" viewBox="0 0 44 44" fill="none">
+            <rect x="4" y="7" width="36" height="30" rx="8" fill="#e0f2fe"/>
+            <path d="M4 15h36" stroke="#0ea5e9" stroke-width="2.2"/>
+            <circle cx="10.5" cy="11" r="1.6" fill="#0284c7"/>
+            <circle cx="15.5" cy="11" r="1.6" fill="#38bdf8"/>
+            <circle cx="20.5" cy="11" r="1.6" fill="#7dd3fc"/>
+            <path d="M16 22l-4.5 4 4.5 4M28 22l4.5 4-4.5 4M24 20.5l-4 11" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h4 data-i="b1">Максимум практики</h4>
+          <p data-i="b1d">Кожне заняття побудоване на реальних іграх і задачах без нудної теорії — результат відчутний вже з першого уроку!</p>
+        </article>
+        <article class="feat-card">
+          <svg class="feat-ico" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="17" fill="#e0f2fe"/>
+            <circle cx="22" cy="22" r="12" stroke="#0ea5e9" stroke-width="2.2"/>
+            <polygon points="28.5,15.5 24,24 15.5,28.5 20,20" fill="#0284c7"/>
+            <circle cx="22" cy="22" r="2.2" fill="#ffffff"/>
+          </svg>
+          <h4 data-i="b2">Персональний план</h4>
+          <p data-i="b2d">Програма адаптується під твій рівень, інтереси та комфортний темп — вчитися завжди цікаво.</p>
+        </article>
+        <article class="feat-card">
+          <svg class="feat-ico" viewBox="0 0 44 44" fill="none">
+            <rect x="7" y="25" width="7" height="12" rx="3" fill="#bae6fd"/>
+            <rect x="18.5" y="18" width="7" height="19" rx="3" fill="#38bdf8"/>
+            <rect x="30" y="11" width="7" height="26" rx="3" fill="#0284c7"/>
+            <path d="M8.5 19l9-6.5 6.5 3.5 10-9" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M29 7h5v5" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h4 data-i="b3">Видимий прогрес</h4>
+          <p data-i="b3d">Чіткі кроки, дружня підтримка та власні міні-проєкти, якими хочеться пишатися.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3 STEPS -->
+    <section class="sec reveal" id="how">
+      <h3 class="section-title" data-i="stt">Запис у три кроки</h3>
+      <div class="grid-3">
+        <div class="step-card">
+          <svg class="step-ico" viewBox="0 0 40 40" fill="none">
+            <rect x="5" y="8" width="30" height="26" rx="6" fill="#e0f2fe"/>
+            <path d="M5 15.5h30" stroke="#0ea5e9" stroke-width="2.2"/>
+            <path d="M13 5.5v5M27 5.5v5" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round"/>
+            <rect x="11" y="20.5" width="6" height="6" rx="1.8" fill="#0284c7"/>
+            <rect x="21" y="20.5" width="8" height="2.6" rx="1.3" fill="#7dd3fc"/>
+            <rect x="21" y="25.5" width="6" height="2.6" rx="1.3" fill="#7dd3fc"/>
+          </svg>
+          <div>
+            <b data-i="a1">Оберіть день</b>
+            <span data-i="a1d">Кольори підкажуть, де є вільні години.</span>
+          </div>
+        </div>
+        <div class="step-card">
+          <svg class="step-ico" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="15" fill="#e0f2fe"/>
+            <circle cx="20" cy="20" r="11.5" stroke="#0ea5e9" stroke-width="2.2"/>
+            <path d="M20 13v7l5 3" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="20" r="2.2" fill="#0284c7"/>
+          </svg>
+          <div>
+            <b data-i="a2">Оберіть час</b>
+            <span data-i="a2d">Натисніть на зручний вільний час.</span>
+          </div>
+        </div>
+        <div class="step-card">
+          <svg class="step-ico" viewBox="0 0 40 40" fill="none">
+            <path d="M20 5L8 10v9c0 7.6 5.1 13.8 12 16 6.9-2.2 12-8.4 12-16v-9L20 5z" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M14.5 20.2l3.8 3.8 7.4-7.6" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <b data-i="a3">Підтвердьте</b>
+            <span data-i="a3d">Залиште ім’я та номер телефону.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WINTER PANORAMA ASSET -->
+  <div class="panorama-wrap" aria-hidden="true">
+    <div class="panorama-stage">
+      <img class="panorama-img" src="assets/winter-panorama.png" alt="">
+    </div>
+    <footer class="foot">
+      <span><strong>kuruma.</strong> / tutor · 2026</span>
+      <span>Europe/Oslo · UTC+1 / UTC+2</span>
+    </footer>
+  </div>
+</div>
+
+<!-- ===== COMPACT PUFFY CLOUD TOOLTIP MATCHING REFERENCE SILHOUETTE ===== -->
+<div class="cloud-tip" id="cloudTip" role="tooltip" aria-hidden="true">
+  <svg class="cloud-bg" viewBox="0 0 320 224" preserveAspectRatio="none">
+    <defs>
+      <clipPath id="cloudClip">
+        <path d="
+          M 58 200
+          C 24 200, 8 176, 8 140
+          C 8 104, 30 74, 62 74
+          C 67 74, 72 75, 76 77
+          C 88 30, 128 10, 168 10
+          C 210 10, 242 32, 252 68
+          C 286 68, 312 96, 312 138
+          C 312 176, 294 200, 262 200
+          L 171 200
+          L 160 216
+          L 149 200
+          Z"/>
+      </clipPath>
+    </defs>
+
+    <!-- Cloud body fill -->
+    <path d="
+      M 58 200
+      C 24 200, 8 176, 8 140
+      C 8 104, 30 74, 62 74
+      C 67 74, 72 75, 76 77
+      C 88 30, 128 10, 168 10
+      C 210 10, 242 32, 252 68
+      C 286 68, 312 96, 312 138
+      C 312 176, 294 200, 262 200
+      L 171 200
+      L 160 216
+      L 149 200
+      Z"
+      fill="#ebf5ff"/>
+
+    <!-- Pure white snow clipped strictly inside the cloud silhouette (symmetric left & right) -->
+    <path clip-path="url(#cloudClip)" d="
+      M 20 88
+      L 20 0
+      L 304 0
+      L 304 82
+      C 290 86, 274 82, 262 76
+      C 252 70, 244 74, 234 66
+      C 224 58, 212 46, 198 48
+      C 186 50, 178 40, 168 40
+      C 158 40, 150 50, 138 48
+      C 124 46, 112 58, 100 66
+      C 88 74, 78 72, 68 78
+      C 54 85, 36 88, 20 88 Z"
+      fill="#ffffff"/>
+
+    <!-- Crisp outer cloud border rendered cleanly on top -->
+    <path d="
+      M 58 200
+      C 24 200, 8 176, 8 140
+      C 8 104, 30 74, 62 74
+      C 67 74, 72 75, 76 77
+      C 88 30, 128 10, 168 10
+      C 210 10, 242 32, 252 68
+      C 286 68, 312 96, 312 138
+      C 312 176, 294 200, 262 200
+      L 171 200
+      L 160 216
+      L 149 200
+      Z"
+      fill="none"
+      stroke="rgba(14, 132, 199, 0.16)"
+      stroke-width="2"
+      stroke-linejoin="round"/>
+  </svg>
+  <div class="cloud-body" id="cloudBody"></div>
+</div>
+
+<!-- ===== BOOKING MODAL ===== -->
+<dialog id="dlg">
+  <div class="dlg-scroll">
+    <form id="bookForm">
+    <div class="dlg-head">
+      <div>
+        <div class="dlg-eyebrow" data-i="m_eye">ПІДТВЕРДЖЕННЯ</div>
+        <h3 data-i="mt">Новий запис</h3>
+        <p class="sub" data-i="m_sub">Перевірте дату та вкажіть, як з вами зв’язатися.</p>
+      </div>
+      <button class="dlg-x" type="button" onclick="this.closest('dialog').close()" aria-label="Закрити">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="dlg-summary">
+      <span id="mi"></span>
+      <strong data-i="dv">60 хвилин</strong>
+    </div>
+
+    <div class="dlg-price-row">
+      <span data-i="m_price">Ціна за заняття</span>
+      <strong>250 kr</strong>
+    </div>
+
+    <div class="dlg-field">
+      <label class="dlg-label"><span data-i="m_fmt">Формат заняття</span> <em>*</em></label>
+      <div class="format-grid" role="radiogroup" aria-label="Формат заняття">
+        <button type="button" class="format-opt on" data-fmt="online" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="12" y="3" width="12.7" height="12.7" rx="2" transform="rotate(45 12 3)"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+          </svg>
+          <div>
+            <b data-i="fmt_on">Онлайн</b>
+            <span data-i="fmt_on_s">Відеозв’язок</span>
+          </div>
+        </button>
+        <button type="button" class="format-opt" data-fmt="offline" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+          </svg>
+          <div>
+            <b data-i="fmt_off">Очно</b>
+            <span data-i="fmt_off_s">Зустріч на місці</span>
+          </div>
+        </button>
+      </div>
+      <input type="hidden" id="fmtVal" value="online">
+    </div>
+
+    <div class="loc-box" id="locBox" hidden>
+      <div class="loc-head">
+        <b data-i="loc_t">Місце проведення</b>
+        <a class="loc-link" href="https://www.google.com/maps?q=59.981369,12.120114" target="_blank" rel="noopener noreferrer" data-i="loc_open">Відкрити в Google Maps</a>
+      </div>
+      <div class="loc-coords">59.981369, 12.120114 · Norway</div>
+      <div class="loc-map-wrap">
+        <iframe id="locMap" title="Google Maps — Norway" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="loc-note" data-i="loc_note">Карта Google завантажується після вибору очного заняття.</div>
+    </div>
+
+    <div class="dlg-field">
+      <label class="dlg-label" for="nm"><span data-i="nm">Ваше ім’я</span> <em>*</em></label>
+      <input class="dlg-input" id="nm" required data-p="nm_p" placeholder="Як до вас звертатися?">
+    </div>
+
+    <div class="dlg-field">
+      <label class="dlg-label" for="ph"><span data-i="ph">Номер телефону</span> <em>*</em></label>
+      <input class="dlg-input" id="ph" type="tel" required data-p="ph_p" placeholder="+47">
+    </div>
+
+    <div class="dlg-field">
+      <label class="dlg-label" for="topic" data-i="m_top">Тема заняття (необов’язково)</label>
+      <input class="dlg-input" id="topic" data-p="m_top_p" placeholder="Що хочете вивчити?">
+    </div>
+
+    <div class="dlg-field">
+      <label class="dlg-label" for="comm" data-i="m_com">Коментар (необов’язково)</label>
+      <textarea class="dlg-input dlg-textarea" id="comm" rows="3" data-p="m_com_p" placeholder="Побажання до заняття"></textarea>
+    </div>
+
+    <details class="dlg-details">
+      <summary data-i="m_mail">Електронна пошта для підтвердження (необов’язково)</summary>
+      <input class="dlg-input" id="em" type="email" placeholder="name@example.com">
+    </details>
+
+    <button class="dlg-submit" type="submit" data-i="send">Підтвердити запис</button>
+    <p class="dlg-note" data-i="m_note">Контактні дані потрібні для запису та зв’язку щодо заняття.</p>
+  </form>
+
+  <div class="dlg-ok" id="done" hidden>
+    <svg viewBox="0 0 44 44" fill="none">
+      <circle cx="22" cy="22" r="20" fill="#dcfce7"/>
+      <path d="M14 22.5l5.5 5.5 11-11.5" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <p id="doneTxt"></p>
+  </div>
+  </div>
+</dialog>
+
+<!-- ===== INFO MODAL ===== -->
+<dialog id="infoDlg">
+  <div class="dlg-scroll">
+    <div class="dlg-head">
+      <h3 data-i="info_t">Правила запису</h3>
+      <button class="dlg-x" type="button" onclick="this.closest('dialog').close()" aria-label="Закрити">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="sub" style="margin-top:10px;line-height:1.55;color:var(--ink2)" data-i="q"></p>
+    <button class="book-btn" type="button" style="margin-top:18px" onclick="this.closest('dialog').close()" data-i="ok_btn">Зрозуміло</button>
+  </div>
+</dialog>
+
+<script src="js/translations.js?v=3"></script>
+<script src="js/calendar.js?v=3"></script>
+<script src="js/effects.js?v=3"></script>
+</body>
+</html>

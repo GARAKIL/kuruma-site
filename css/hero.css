@@ -1,0 +1,300 @@
+/* ===== HERO BANNER ===== */
+.banner {
+  position: relative;
+  height: 396px;
+  overflow: hidden;
+  background: #48b2f2;
+}
+
+.banner-hills {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 124px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ===== BIGGER, SLOWER, SMOOTHER LANGUAGE SWITCHER ===== */
+.lang-wrap {
+  position: absolute;
+  top: 24px;
+  right: 36px;
+  z-index: 35;
+}
+
+.lang {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 156px;
+  height: 48px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 28px rgba(12, 48, 88, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+.lang:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(12, 48, 88, 0.18);
+}
+
+.lang-thumb {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  height: 35px;
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.lang[data-lang="ru"] .lang-thumb {
+  transform: translateX(100%);
+}
+
+.lang button {
+  position: relative;
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #475569;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: color 0.55s ease, transform 0.3s ease;
+}
+
+.lang button:hover:not(.on) {
+  color: var(--ink);
+}
+
+.lang button.on {
+  color: #ffffff;
+}
+
+/* Letter-scanning character highlight with light blur */
+.scan-ch {
+  color: var(--blue-d);
+  opacity: 0.78;
+  filter: blur(1.1px);
+  display: inline-block;
+}
+
+.banner .scan-ch {
+  color: #ffffff;
+  opacity: 0.9;
+  filter: blur(1.1px);
+}
+
+.i18n-scanning {
+  filter: blur(0.4px);
+  transition: filter 0.35s ease;
+}
+
+/* ===== WINTER GARLAND ASSET ===== */
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  transform: translateY(-34%);
+  pointer-events: none;
+  object-fit: contain;
+  z-index: 5;
+}
+
+/* Twinkling ambient sparkles in sky */
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sky-star {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  color: #ffffff;
+  opacity: 0.75;
+  animation: starTwinkle var(--tw, 3.2s) ease-in-out infinite;
+  animation-delay: var(--td, 0s);
+}
+
+/* ===== HERO GRID ===== */
+.hero-inner {
+  position: relative;
+  z-index: 10;
+  max-width: 1520px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 22px 28px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 410px;
+  align-items: center;
+  gap: 24px;
+}
+
+.hero-copy {
+  padding-top: 62px;
+  max-width: 510px;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(12, 48, 88, 0.12);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue-dd);
+  margin-bottom: 16px;
+}
+
+.hero-kicker svg {
+  width: 16px;
+  height: 16px;
+  color: var(--blue);
+  flex: none;
+  animation: spinSlow 14s linear infinite;
+}
+
+.hero-title {
+  font-size: clamp(29px, 3.2vw, 42px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(8, 47, 73, 0.12);
+}
+
+.hero-title em {
+  font-style: normal;
+  color: #082f49;
+}
+
+.hero-sub {
+  margin-top: 14px;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #f0f9ff;
+  max-width: 440px;
+}
+
+/* ===== TUTOR STAGE (Custom PNG Character + Floating Chips) ===== */
+.tutor-stage {
+  position: relative;
+  width: 390px;
+  height: 310px;
+  margin-top: 20px;
+  justify-self: center;
+}
+
+.tutor-aura {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 240px;
+  height: 240px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.52) 0%, rgba(186, 230, 253, 0.18) 55%, transparent 74%);
+  z-index: 1;
+  animation: auraPulse 4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.tutor-img {
+  position: relative;
+  z-index: 3;
+  width: 276px;
+  height: auto;
+  display: block;
+  margin: 26px auto 0;
+  animation: tutorFloat 4.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 16px 26px rgba(12, 56, 102, 0.18));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tutor-stage:hover .tutor-img {
+  transform: scale(1.03);
+}
+
+/* Spread-out floating chips around tutor (positioned so they NEVER touch .cat-perch!) */
+.f-chip {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(15, 45, 82, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  animation: chipBob 4.2s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+  pointer-events: none;
+}
+
+.f-chip svg {
+  width: 15px;
+  height: 15px;
+  color: var(--blue-d);
+  flex: none;
+}
+
+.f-chip.c1 {
+  left: -4px;
+  top: 56px;
+  --d: 0s;
+}
+
+.f-chip.c2 {
+  right: 8px;
+  top: 44px;
+  --d: -1.3s;
+}
+
+.f-chip.c3 {
+  left: 6px;
+  bottom: 58px;
+  --d: -2.4s;
+}
+
+.f-book {
+  position: absolute;
+  left: -4px;
+  bottom: 136px;
+  z-index: 4;
+  width: 58px;
+  height: 44px;
+  filter: drop-shadow(0 8px 14px rgba(15, 45, 82, 0.14));
+  animation: chipBob 4.6s ease-in-out infinite alternate;
+  animation-delay: -0.8s;
+  pointer-events: none;
+}
