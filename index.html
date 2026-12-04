@@ -33,21 +33,13 @@
       </span>
       <span data-i="n0">Головна</span>
     </a>
-    <a class="nav-item" href="#booking" data-sec="booking">
-      <span class="nav-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3"/>
-        </svg>
-      </span>
-      <span data-i="n1">Записатися</span>
-    </a>
     <a class="nav-item" href="#cal" data-sec="cal">
       <span class="nav-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/>
         </svg>
       </span>
-      <span data-i="n2">Календар часу</span>
+      <span data-i="n1">Записатися</span>
     </a>
     <a class="nav-item" href="#benefits" data-sec="benefits">
       <span class="nav-icon">
@@ -56,14 +48,6 @@
         </svg>
       </span>
       <span data-i="n4">Переваги</span>
-    </a>
-    <a class="nav-item" href="#how" data-sec="how">
-      <span class="nav-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"/><path d="M12 7.5v4.5l3 2"/>
-        </svg>
-      </span>
-      <span data-i="n3">Запис у три кроки</span>
     </a>
   </nav>
 
@@ -160,77 +144,23 @@
     <!-- Custom Cat Sticker Asset -->
     <img class="cat-perch" src="assets/cat-sticker.png" alt="" aria-hidden="true">
 
-    <!-- MAIN SUMMARY CARD (Clean & Simple) -->
-    <section class="card reveal" id="booking">
-      <div class="card-left">
-        <div>
-          <div class="sec-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3"/>
-            </svg>
-            <h2 data-i="ct">Індивідуальні заняття</h2>
-          </div>
-
-          <div class="next-box">
-            <div>
-              <div class="next-label">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
-                <span data-i="nx">Найближчий вільний час</span>
-              </div>
-              <div class="meta">
-                <span class="meta-item">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/></svg>
-                  <span id="wd">—</span>
-                </span>
-                <span class="meta-item">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 13h4"/></svg>
-                  <span id="dt">—</span>
-                </span>
-                <span class="meta-item">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                  <span id="tm">—</span>
-                </span>
-              </div>
-            </div>
-            <button class="btn-primary" id="join" type="button" disabled data-i="join">Записатися</button>
-          </div>
-        </div>
-
-        <div class="simple-meta">
-          <span data-i="mode">Онлайн або очно · 60 хв · Без передоплати</span>
-        </div>
-      </div>
-
-      <div class="price-card">
-        <div class="price-top">
-          <div class="price-title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 14.5h4"/>
-            </svg>
-            <span data-i="co">Вартість</span>
-          </div>
-          <button class="info-btn" id="infoBtn" type="button" aria-label="Інформація">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9.4 9.2a2.8 2.8 0 0 1 5.2 1c0 1.7-2.6 2.3-2.6 3.8"/><circle cx="12" cy="17.2" r=".8" fill="currentColor"/>
-            </svg>
-          </button>
-        </div>
-
-        <div class="price-center">
-          <div class="price-num">250<span>kr</span></div>
-          <div class="price-per" data-i="per">за заняття · 60 хв</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CALENDAR SECTION (Simple 2-step Diia-style picker) -->
-    <section class="cal sec reveal" id="cal">
+    <!-- ONE UNIFIED, DIIA-SIMPLE BOOKING CARD -->
+    <section class="cal reveal" id="cal">
       <div class="cal-left">
-        <div class="row-head">
+        <div class="unified-top">
           <div>
             <div class="step-pill" data-i="step1_pill">Крок 1 · Оберіть день</div>
             <h2 data-i="cc">Найближчі вільні дні</h2>
             <div class="sub" data-i="cs">Натисніть на зручний день</div>
+          </div>
+          <div class="unified-price">
+            <strong>250 kr</strong>
+            <span data-i="per">за заняття · 60 хв</span>
+            <button class="info-btn" id="infoBtn" type="button" aria-label="Інформація">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.4 9.2a2.8 2.8 0 0 1 5.2 1c0 1.7-2.6 2.3-2.6 3.8"/><circle cx="12" cy="17.2" r=".8" fill="currentColor"/>
+              </svg>
+            </button>
           </div>
         </div>
 
@@ -351,49 +281,6 @@
           <h4 data-i="b3">Видимий прогрес</h4>
           <p data-i="b3d">Чіткі кроки, дружня підтримка та власні міні-проєкти, якими хочеться пишатися.</p>
         </article>
-      </div>
-    </section>
-
-    <!-- 3 STEPS -->
-    <section class="sec reveal" id="how">
-      <h3 class="section-title" data-i="stt">Запис у три кроки</h3>
-      <div class="grid-3">
-        <div class="step-card">
-          <svg class="step-ico" viewBox="0 0 40 40" fill="none">
-            <rect x="5" y="8" width="30" height="26" rx="6" fill="#e0f2fe"/>
-            <path d="M5 15.5h30" stroke="#0ea5e9" stroke-width="2.2"/>
-            <path d="M13 5.5v5M27 5.5v5" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round"/>
-            <rect x="11" y="20.5" width="6" height="6" rx="1.8" fill="#0284c7"/>
-            <rect x="21" y="20.5" width="8" height="2.6" rx="1.3" fill="#7dd3fc"/>
-            <rect x="21" y="25.5" width="6" height="2.6" rx="1.3" fill="#7dd3fc"/>
-          </svg>
-          <div>
-            <b data-i="a1">Оберіть день</b>
-            <span data-i="a1d">Кольори підкажуть, де є вільні години.</span>
-          </div>
-        </div>
-        <div class="step-card">
-          <svg class="step-ico" viewBox="0 0 40 40" fill="none">
-            <circle cx="20" cy="20" r="15" fill="#e0f2fe"/>
-            <circle cx="20" cy="20" r="11.5" stroke="#0ea5e9" stroke-width="2.2"/>
-            <path d="M20 13v7l5 3" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="20" cy="20" r="2.2" fill="#0284c7"/>
-          </svg>
-          <div>
-            <b data-i="a2">Оберіть час</b>
-            <span data-i="a2d">Натисніть на зручний вільний час.</span>
-          </div>
-        </div>
-        <div class="step-card">
-          <svg class="step-ico" viewBox="0 0 40 40" fill="none">
-            <path d="M20 5L8 10v9c0 7.6 5.1 13.8 12 16 6.9-2.2 12-8.4 12-16v-9L20 5z" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M14.5 20.2l3.8 3.8 7.4-7.6" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <div>
-            <b data-i="a3">Підтвердьте</b>
-            <span data-i="a3d">Залиште ім’я та номер телефону.</span>
-          </div>
-        </div>
       </div>
     </section>
   </main>

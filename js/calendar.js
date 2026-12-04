@@ -223,11 +223,14 @@ function panel() {
   const dd = d.toLocaleDateString(loc(), { day: 'numeric', month: 'long' });
   const wd = cap(d.toLocaleDateString(loc(), { weekday: 'long' }));
 
-  $('#dt').textContent = dd;
+  const dtEl = $('#dt');
+  const wdEl = $('#wd');
+  const tmEl = $('#tm');
+  if (dtEl) dtEl.textContent = dd;
+  if (wdEl) wdEl.textContent = wd;
+  if (tmEl) tmEl.textContent = slot || '—';
   $('#dt2').textContent = dd;
-  $('#wd').textContent = wd;
   $('#wd2').textContent = wd;
-  $('#tm').textContent = slot || '—';
 
   const [bg, fg, lbl] = badgeStyle(st);
   const bd = $('#bd');
@@ -256,9 +259,16 @@ function panel() {
     box.insertAdjacentHTML('beforeend', `<span class="sub" style="margin:0">${t('no')}</span>`);
   }
 
-  $('#go').disabled = $('#join').disabled = !slot;
-  $('#go').textContent = slot ? t('book') + ' ' + slot : t('pick');
-  $('#join').textContent = t('join');
+  const goBtn = $('#go');
+  const joinBtn = $('#join');
+  if (goBtn) {
+    goBtn.disabled = !slot;
+    goBtn.textContent = slot ? t('book') + ' ' + slot : t('pick');
+  }
+  if (joinBtn) {
+    joinBtn.disabled = !slot;
+    joinBtn.textContent = t('join');
+  }
 }
 
 /* ===== CONFETTI CELEBRATION ON BOOKING ===== */
@@ -345,7 +355,10 @@ const openBooking = () => {
   $('#dlg').showModal();
 };
 
-$('#go').onclick = $('#join').onclick = openBooking;
+const goBtnEl = $('#go');
+const joinBtnEl = $('#join');
+if (goBtnEl) goBtnEl.onclick = openBooking;
+if (joinBtnEl) joinBtnEl.onclick = openBooking;
 
 $('#bookForm').onsubmit = e => {
   e.preventDefault();

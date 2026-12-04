@@ -8,7 +8,7 @@ document.querySelectorAll('#langSwitch button').forEach(b => {
 /* 2. Fixed Sidebar Active Link Sync (accurate getBoundingClientRect + click scroll lock) */
 (function initSidebarSync() {
   const navLinks = [...document.querySelectorAll('.nav-item')];
-  const sectionIds = ['top', 'booking', 'cal', 'benefits', 'how'];
+  const sectionIds = ['top', 'cal', 'benefits'];
   const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
   let clickLockUntil = 0;
 
@@ -36,10 +36,10 @@ document.querySelectorAll('#langSwitch button').forEach(b => {
     if (typeof hideCloudTip === 'function') hideCloudTip();
     if (Date.now() < clickLockUntil) return;
 
-    // If user reached bottom of page, highlight last section (#how)
+    // If user reached bottom of page, highlight last section (#benefits)
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
     if (atBottom) {
-      setActive('how');
+      setActive('benefits');
       return;
     }
 
