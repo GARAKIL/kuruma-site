@@ -109,7 +109,7 @@ function drawQuickDays() {
   qBox.innerHTML = '';
 
   const picked = [];
-  for (let i = 0; i < 45 && picked.length < 5; i++) {
+  for (let i = 0; i < 45 && picked.length < 6; i++) {
     const d = add(t0, i);
     const fr = freeSlots(d);
     if (d.getDay() !== 0 && fr.length > 0) {
@@ -121,9 +121,9 @@ function drawQuickDays() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'qday' + (sel && key(d) === key(sel) ? ' on' : '');
-    const wdShort = cap(d.toLocaleDateString(loc(), { weekday: 'short' }).replace('.', ''));
-    const dShort = d.toLocaleDateString(loc(), { day: 'numeric', month: 'short' }).replace('.', '');
-    btn.innerHTML = `<b>${wdShort}, ${dShort}</b><span>${fr.join(' · ')}</span>`;
+    const wdLong = cap(d.toLocaleDateString(loc(), { weekday: 'long' }));
+    const dLong = d.toLocaleDateString(loc(), { day: 'numeric', month: 'long' });
+    btn.innerHTML = `<b>${dLong}</b><span>${wdLong} · ${fr.join(', ')}</span>`;
     btn.onclick = () => {
       sel = d;
       slot = fr[0] || null;
@@ -131,6 +131,21 @@ function drawQuickDays() {
       panel();
     };
     qBox.append(btn);
+  });
+}
+
+/* Toggle full 6-month calendar */
+const toggleFullCalBtn = $('#toggleFullCal');
+const fullCalBox = $('#fullCalBox');
+if (toggleFullCalBtn && fullCalBox) {
+  toggleFullCalBtn.addEventListener('click', () => {
+    const opening = fullCalBox.hidden;
+    fullCalBox.hidden = !opening;
+    const span = toggleFullCalBtn.querySelector('span');
+    if (span) {
+      span.dataset.i = opening ? 'hide_all_cal' : 'show_all_cal';
+      span.textContent = t(span.dataset.i);
+    }
   });
 }
 
@@ -181,7 +196,8 @@ function draw() {
     }
   }
 
-  $('#fd').textContent = freeCount;
+  const fdEl = $('#fd');
+  if (fdEl) fdEl.textContent = freeCount;
   const fmt = x => cap(x.toLocaleDateString(loc(), { month: 'short', year: 'numeric' }).replace('.', ''));
   $('#range').textContent = fmt(s) + ' — ' + fmt(add(s, 181));
   $('#prev').disabled = off <= 0;

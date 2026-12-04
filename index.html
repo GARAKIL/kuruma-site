@@ -160,7 +160,7 @@
     <!-- Custom Cat Sticker Asset -->
     <img class="cat-perch" src="assets/cat-sticker.png" alt="" aria-hidden="true">
 
-    <!-- MAIN SUMMARY CARD -->
+    <!-- MAIN SUMMARY CARD (Clean & Simple) -->
     <section class="card reveal" id="booking">
       <div class="card-left">
         <div>
@@ -175,7 +175,7 @@
             <div>
               <div class="next-label">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
-                <span data-i="nx">Обраний час</span>
+                <span data-i="nx">Найближчий вільний час</span>
               </div>
               <div class="meta">
                 <span class="meta-item">
@@ -196,25 +196,8 @@
           </div>
         </div>
 
-        <div class="actions-row">
-          <button class="btn-soft" type="button" onclick="document.querySelector('#cal').scrollIntoView({behavior:'smooth'})">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/></svg>
-            <span data-i="y1">Календар часу</span>
-          </button>
-          <button class="btn-soft" type="button" onclick="document.querySelector('#how').scrollIntoView({behavior:'smooth'})">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
-            <span data-i="y2">Як записатися</span>
-          </button>
-
-          <div class="mode-indicator">
-            <svg class="mode-arrow" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 7h19M16 2.5L21 7l-5 4.5"/>
-            </svg>
-            <svg class="mode-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/>
-            </svg>
-            <span data-i="mode">Онлайн або очно</span>
-          </div>
+        <div class="simple-meta">
+          <span data-i="mode">Онлайн або очно · 60 хв · Без передоплати</span>
         </div>
       </div>
 
@@ -235,56 +218,62 @@
 
         <div class="price-center">
           <div class="price-num">250<span>kr</span></div>
-          <div class="price-per" data-i="per">за годину · 60 хв</div>
-        </div>
-
-        <div class="price-foot">
-          <span><strong id="fd">0</strong> <span data-i="s1">вільних днів / 26 тижнів</span></span>
+          <div class="price-per" data-i="per">за заняття · 60 хв</div>
         </div>
       </div>
     </section>
 
-    <!-- CALENDAR SECTION -->
+    <!-- CALENDAR SECTION (Simple 2-step Diia-style picker) -->
     <section class="cal sec reveal" id="cal">
       <div class="cal-left">
         <div class="row-head">
           <div>
-            <div class="step-pill" data-i="step1_pill">Крок 1 · День</div>
-            <h2 data-i="cc">Календар вільного часу</h2>
-            <div class="sub" data-i="cs">Оберіть найближчий день нижче або натисніть на квадратик у календарі</div>
-          </div>
-          <div class="cal-nav">
-            <button id="prev" type="button" aria-label="Попередні тижні">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
-            </button>
-            <button id="next" type="button" aria-label="Наступні тижні">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-            </button>
+            <div class="step-pill" data-i="step1_pill">Крок 1 · Оберіть день</div>
+            <h2 data-i="cc">Найближчі вільні дні</h2>
+            <div class="sub" data-i="cs">Натисніть на зручний день</div>
           </div>
         </div>
 
-        <!-- Diia-style quick-pick upcoming free days for effortless 1-tap selection -->
-        <div class="quick-wrap">
-          <div class="quick-lab" data-i="quick_t">Найближчі вільні дні</div>
-          <div class="quick-days" id="quickDays"></div>
+        <!-- Big, friendly 1-tap day cards -->
+        <div class="quick-days" id="quickDays"></div>
+
+        <!-- Optional 6-month calendar behind clean toggle -->
+        <div class="full-cal-toggle">
+          <button type="button" class="btn-soft" id="toggleFullCal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/></svg>
+            <span data-i="show_all_cal">Показати календар на 6 місяців</span>
+          </button>
         </div>
 
-        <div class="grid-scroll">
-          <div class="grid-inner">
-            <div class="months-row" id="mrow"></div>
-            <div class="grid-body">
-              <div class="day-labels" id="dl"></div>
-              <div class="day-grid" id="grid"></div>
+        <div class="full-cal-box" id="fullCalBox" hidden>
+          <div class="full-cal-bar">
+            <span class="legend-range" id="range"></span>
+            <div class="cal-nav">
+              <button id="prev" type="button" aria-label="Попередні тижні">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+              </button>
+              <button id="next" type="button" aria-label="Наступні тижні">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
             </div>
           </div>
-        </div>
 
-        <div class="legend">
-          <span class="leg-item"><i class="leg-dot" style="background:var(--free)"></i><span data-i="lf">Вільно</span></span>
-          <span class="leg-item"><i class="leg-dot" style="background:var(--part)"></i><span data-i="lp">Частково</span></span>
-          <span class="leg-item"><i class="leg-dot" style="background:var(--busy)"></i><span data-i="lb">Зайнято</span></span>
-          <span class="leg-item"><i class="leg-dot" style="background:var(--off)"></i><span data-i="lo">Вихідний</span></span>
-          <span class="legend-range" id="range"></span>
+          <div class="grid-scroll">
+            <div class="grid-inner">
+              <div class="months-row" id="mrow"></div>
+              <div class="grid-body">
+                <div class="day-labels" id="dl"></div>
+                <div class="day-grid" id="grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <span class="leg-item"><i class="leg-dot" style="background:var(--free)"></i><span data-i="lf">Вільно</span></span>
+            <span class="leg-item"><i class="leg-dot" style="background:var(--part)"></i><span data-i="lp">Частково</span></span>
+            <span class="leg-item"><i class="leg-dot" style="background:var(--busy)"></i><span data-i="lb">Зайнято</span></span>
+            <span class="leg-item"><i class="leg-dot" style="background:var(--off)"></i><span data-i="lo">Вихідний</span></span>
+          </div>
         </div>
 
         <div class="cal-note">

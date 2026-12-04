@@ -423,32 +423,25 @@
   margin-bottom: 6px;
 }
 
-.quick-wrap {
+.simple-meta {
   margin-top: 16px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: #f8fbff;
-  border: 1px solid #e1effb;
-}
-
-.quick-lab {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--ink2);
-  margin-bottom: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--mut);
 }
 
 .quick-days {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
 }
 
 .qday {
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: 15px 16px;
+  border-radius: 16px;
   border: 1.5px solid #dbe8f6;
-  background: #ffffff;
+  background: #f8fbff;
   text-align: left;
   cursor: pointer;
   transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
@@ -457,33 +450,56 @@
 .qday:hover {
   border-color: var(--blue);
   background: var(--blue-mist);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .qday.on {
   border-color: var(--blue-d);
   background: var(--blue-d);
   color: #ffffff;
-  box-shadow: 0 6px 14px rgba(2, 132, 199, 0.22);
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.24);
 }
 
 .qday b {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .qday span {
   display: block;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--mut);
-  margin-top: 3px;
+  margin-top: 4px;
 }
 
 .qday.on span {
   color: #e0f2fe;
+}
+
+.full-cal-toggle {
+  margin-top: 18px;
+}
+
+.full-cal-box {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.full-cal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .quick-days {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .grid-scroll {
