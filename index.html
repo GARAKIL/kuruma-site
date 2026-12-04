@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/variables.css?v=3">
-  <link rel="stylesheet" href="css/sidebar.css?v=3">
-  <link rel="stylesheet" href="css/hero.css?v=3">
-  <link rel="stylesheet" href="css/sections.css?v=4">
-  <link rel="stylesheet" href="css/animations.css?v=3">
+  <link rel="stylesheet" href="css/variables.css?v=5">
+  <link rel="stylesheet" href="css/sidebar.css?v=5">
+  <link rel="stylesheet" href="css/hero.css?v=5">
+  <link rel="stylesheet" href="css/sections.css?v=5">
+  <link rel="stylesheet" href="css/animations.css?v=5">
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
@@ -249,8 +249,9 @@
       <div class="cal-left">
         <div class="row-head">
           <div>
+            <div class="step-pill" data-i="step1_pill">Крок 1 · День</div>
             <h2 data-i="cc">Календар вільного часу</h2>
-            <div class="sub" data-i="cs">Наведіть на день для швидкого перегляду</div>
+            <div class="sub" data-i="cs">Оберіть найближчий день нижче або натисніть на квадратик у календарі</div>
           </div>
           <div class="cal-nav">
             <button id="prev" type="button" aria-label="Попередні тижні">
@@ -260,6 +261,12 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
             </button>
           </div>
+        </div>
+
+        <!-- Diia-style quick-pick upcoming free days for effortless 1-tap selection -->
+        <div class="quick-wrap">
+          <div class="quick-lab" data-i="quick_t">Найближчі вільні дні</div>
+          <div class="quick-days" id="quickDays"></div>
         </div>
 
         <div class="grid-scroll">
@@ -290,7 +297,10 @@
 
       <aside class="cal-panel">
         <div class="row-head">
-          <h3 data-i="pt">Вибір часу</h3>
+          <div>
+            <div class="step-pill" data-i="step2_pill">Крок 2 · Час</div>
+            <h3 data-i="pt">Вибір часу</h3>
+          </div>
           <span class="status-pill" id="bd"></span>
         </div>
         <div class="panel-date" id="dt2"></div>
@@ -603,8 +613,8 @@
   </div>
 </dialog>
 
-<script src="js/translations.js?v=3"></script>
-<script src="js/calendar.js?v=3"></script>
-<script src="js/effects.js?v=3"></script>
+<script src="js/translations.js?v=5"></script>
+<script src="js/calendar.js?v=5"></script>
+<script src="js/effects.js?v=5"></script>
 </body>
 </html>

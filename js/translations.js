@@ -25,7 +25,10 @@ const T = {
     per: 'за годину · 60 хв',
     s1: 'вільних днів / 26 тижнів',
     cc: 'Календар вільного часу',
-    cs: 'Наведіть на день для швидкого перегляду',
+    cs: 'Оберіть найближчий день нижче або натисніть на квадратик у календарі',
+    step1_pill: 'Крок 1 · День',
+    step2_pill: 'Крок 2 · Час',
+    quick_t: 'Найближчі вільні дні',
     lf: 'Вільно',
     lp: 'Частково',
     lb: 'Зайнято',
@@ -108,7 +111,10 @@ const T = {
     per: 'за час · 60 мин',
     s1: 'свободных дней / 26 недель',
     cc: 'Календарь свободного времени',
-    cs: 'Наведите на день для быстрого просмотра',
+    cs: 'Выберите ближайший день ниже или нажмите на квадратик в календаре',
+    step1_pill: 'Шаг 1 · День',
+    step2_pill: 'Шаг 2 · Время',
+    quick_t: 'Ближайшие свободные дни',
     lf: 'Свободно',
     lp: 'Частично',
     lb: 'Занято',
@@ -176,85 +182,6 @@ let langGen = 0;
 const t = k => (T[L] && T[L][k]) || T.uk[k] || '';
 const loc = () => (L === 'uk' ? 'uk-UA' : 'ru-RU');
 
-/* ===== SLOW & SMOOTH LETTER-SCANNING TRANSLATION ENGINE WITH LIGHT BLUR ===== */
-const GLYPHS = 'АВЕКМНОРСТУХІЇЄабвгдежзиклмнопрстуфхцчшщ';
-const escapeHTML = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-
-function tokenizeRich(html) {
-  const parts = [];
-  const rx = /(<em>.*?<\/em>)/g;
-  let last = 0;
-  let m;
-  while ((m = rx.exec(html)) !== null) {
-    if (m.index > last) parts.push({ text: html.slice(last, m.index), em: false });
-    parts.push({ text: m[1].slice(4, -5), em: true });
-    last = rx.lastIndex;
-  }
-  if (last < html.length) parts.push({ text: html.slice(last), em: false });
-  return parts;
-}
-
-function scanAnimateElement(el, targetHTML, delay, gen) {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    el.innerHTML = targetHTML;
-    return;
-  }
-  const fromText = el.textContent || '';
-  const parts = tokenizeRich(targetHTML);
-  const targetPlain = parts.map(p => p.text).join('');
-  const totalLen = Math.max(targetPlain.length, 1);
-  // Slower, smoother duration (460ms to 840ms)
-  const duration = Math.min(840, Math.max(460, 360 + totalLen * 7.2));
-  const tStart = performance.now() + delay;
-
-  el.classList.add('i18n-scanning');
-
-  function step(now) {
-    if (gen !== langGen) {
-      el.classList.remove('i18n-scanning');
-      return;
-    }
-    if (now < tStart) {
-      requestAnimationFrame(step);
-      return;
-    }
-    const p = Math.min(1, (now - tStart) / duration);
-    const eased = 1 - Math.pow(1 - p, 2.3);
-    const locked = Math.floor(eased * totalLen);
-    const scanBand = 2;
-
-    if (p >= 1) {
-      el.innerHTML = targetHTML;
-      el.classList.remove('i18n-scanning');
-      return;
-    }
-
-    let out = '';
-    let idx = 0;
-    for (const seg of parts) {
-      if (seg.em) out += '<em>';
-      for (let i = 0; i < seg.text.length; i++, idx++) {
-        const ch = seg.text[i];
-        if (ch === ' ' || ch === '·' || ch === '—') {
-          out += ch;
-        } else if (idx < locked) {
-          out += escapeHTML(ch);
-        } else if (idx < locked + scanBand) {
-          const g = GLYPHS[(Math.floor(now / 52) + idx * 7) % GLYPHS.length];
-          out += `<span class="scan-ch">${g}</span>`;
-        } else {
-          const oldCh = fromText[idx];
-          out += oldCh ? escapeHTML(oldCh) : escapeHTML(ch);
-        }
-      }
-      if (seg.em) out += '</em>';
-    }
-    el.innerHTML = out;
-    requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
-
 function setLang(l, animate = true) {
   if (animate && l === L) return;
   L = l;
@@ -269,14 +196,22 @@ function setLang(l, animate = true) {
   }
 
   const nodes = [...document.querySelectorAll('[data-i]')];
-  nodes.forEach((el, idx) => {
-    const val = t(el.dataset.i);
-    if (animate) {
-      scanAnimateElement(el, val, Math.min(idx * 22, 240), myGen);
-    } else {
-      el.innerHTML = val;
-    }
-  });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!animate || reduceMotion) {
+    nodes.forEach(el => {
+      el.innerHTML = t(el.dataset.i);
+    });
+  } else {
+    nodes.forEach(el => {
+      el.style.transition = 'opacity 0.16s ease';
+      el.style.opacity = '0.25';
+      setTimeout(() => {
+        if (myGen !== langGen) return;
+        el.innerHTML = t(el.dataset.i);
+        el.style.opacity = '1';
+      }, 150);
+    });
+  }
 
   document.querySelectorAll('[data-p]').forEach(el => {
     el.placeholder = t(el.dataset.p);
